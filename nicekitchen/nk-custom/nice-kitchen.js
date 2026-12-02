@@ -1,0 +1,18 @@
+
+(function(){
+ const $=(s,r=document)=>r.querySelector(s);
+ function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+ ready(function(){
+  const root='/wp-content/uploads/2026/12/nice-kitchen-preloader.webp';
+  if(!$('#nk-preloader')){const pre=document.createElement('div');pre.id='nk-preloader';pre.innerHTML='<div class="nk-loader-inner"><img src="'+root+'" alt="Nice Kitchen"><p class="nk-loader-caption">Commercial Kitchen Solutions</p><div class="nk-progress" role="presentation"></div></div>';document.body.appendChild(pre);window.addEventListener('load',()=>setTimeout(()=>pre.classList.add('is-hidden'),350));setTimeout(()=>pre.classList.add('is-hidden'),5000)}
+  const float=document.createElement('div');float.className='nk-floatbar';float.innerHTML='<a class="nk-wa" href="https://wa.me/97167482469" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">◉</a><a class="nk-call" href="tel:+97167482469" aria-label="Call us" title="Call us">☎</a>';document.body.appendChild(float);
+  const top=document.createElement('button');top.className='nk-backtop';top.type='button';top.innerHTML='↑';top.setAttribute('aria-label','Back to top');top.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.appendChild(top);
+  const trigger=document.createElement('button');trigger.className='nk-lead-trigger';trigger.type='button';trigger.textContent='Request a Quote';document.body.appendChild(trigger);
+  const modal=document.createElement('div');modal.id='nk-lead-modal';modal.innerHTML='<div class="nk-modal-card" role="dialog" aria-modal="true" aria-labelledby="nk-modal-title"><button class="nk-modal-close" type="button" aria-label="Close">×</button><h2 id="nk-modal-title">Let’s Build Your Kitchen</h2><p>Tell us what you need. Our team will get back to you shortly.</p><form class="nk-lead-form"><input name="name" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone / WhatsApp" required><input name="email" type="email" placeholder="Email address"><textarea name="message" placeholder="Tell us about your requirement"></textarea><button type="submit">Send Enquiry</button></form></div>';document.body.appendChild(modal);
+  const close=()=>modal.classList.remove('open');trigger.onclick=()=>modal.classList.add('open');$('.nk-modal-close',modal).onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('.nk-lead-form',modal).addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);const subject=encodeURIComponent('Website Enquiry - Nice Kitchen');const body=encodeURIComponent('Name: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nEmail: '+f.get('email')+'\nMessage: '+f.get('message'));window.location.href='mailto:info@nicekitchen.ae?subject='+subject+'&body='+body;});
+  window.addEventListener('scroll',()=>top.classList.toggle('visible',window.scrollY>300),{passive:true});
+  if(document.body.classList.contains('home')){const slider=$('sr7-module');if(slider&&!$('.nk-hero-copy',slider)){const copy=document.createElement('div');copy.className='nk-hero-copy';copy.innerHTML='<span class="eyebrow">Commercial Kitchen Solutions</span><h1>Built for Performance.<br>Designed for Excellence.</h1><p>Professional kitchen equipment, stainless steel fabrication and complete solutions for the hospitality industry.</p>';slider.appendChild(copy)}}
+  if(!sessionStorage.getItem('nkLeadSeen')){setTimeout(()=>{if(!modal.classList.contains('open'))modal.classList.add('open');sessionStorage.setItem('nkLeadSeen','1')},12000)}
+ });
+})();
